@@ -1,0 +1,8 @@
+### GET request to example server
+GET http://localhost:3232/hello
+
+###
+POST http://localhost:3232/greet
+Content-Type: text/plain
+
+Have a great time pumpkin's family!
