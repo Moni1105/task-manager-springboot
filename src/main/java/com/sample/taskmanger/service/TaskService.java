@@ -8,6 +8,7 @@ import com.sample.taskmanger.model.TaskPriority;
 import com.sample.taskmanger.model.TaskStatus;
 import com.sample.taskmanger.dto.CreateTaskRequest;
 import com.sample.taskmanger.dto.UpdateTaskRequest;
+import com.sample.taskmanger.dto.UpdateTaskStatusRequest;
 
 import  java.util.ArrayList;
 import java.util.List;
@@ -37,8 +38,12 @@ public class TaskService {
         tasks.put(task.getId(),task);
         return task;
     }
-    public List<Task> getAllTasks(){
-        return new ArrayList<>(tasks.values());
+    public List<Task> getAllTasks(TaskStatus status, TaskPriority priority){
+        return tasks.values().stream().
+                filter(task -> status==null||task.getStatus()==status)
+                .filter(task -> priority==null||task.getPriority()==priority)
+                .toList();
+        //return new ArrayList<>(tasks.values());
 
     }
     public Task getTaskById(Long id){
@@ -70,6 +75,16 @@ public class TaskService {
              throw new TaskNotFoundException(id);
          }
          return  true;
+    }
+    public Task updateTaskStatus(Long id, UpdateTaskStatusRequest request){
+        Task existingtask=tasks.get(id);
+        if(existingtask==null){
+            throw new TaskNotFoundException(id);
+        }
+            existingtask.setStatus(request.getStatus());
+            existingtask.setUpdatedAt(LocalDateTime.now());
+        return existingtask;
+
     }
 
 

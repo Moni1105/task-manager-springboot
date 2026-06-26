@@ -4,7 +4,7 @@ POST http://localhost:3232/api/tasks
 Content-Type: application/json
 
 {
-  "title": "Setup model and dto files",
+  "title": "5",
   "description": "create application data classes",
   "priority": "HIGH",
   "dueDate": "2026-06-20"
@@ -13,11 +13,20 @@ Content-Type: application/json
 ### Get all tasks
 GET http://localhost:3232/api/tasks
 
+### Filter by status
+GET http://localhost:3232/api/tasks?status=PENDING
+
+### Filter by priority
+GET http://localhost:3232/api/tasks?priority=HIGH
+
+### Filter by status and priority
+GET http://localhost:3232/api/tasks?status=PENDING&priority=HIGH
+
 ### Get task by id
 GET http://localhost:3232/api/tasks/3
 
 ### Update task
-PUT http://localhost:3232/api/tasks/1
+PUT http://localhost:3232/api/tasks/3
 Content-Type: application/json
 
 {
@@ -30,3 +39,11 @@ Content-Type: application/json
 
 ### Delete task
 DELETE http://localhost:3232/api/tasks/1
+
+### Patch task
+PATCH http://localhost:3232/api/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
